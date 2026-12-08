@@ -1,7 +1,7 @@
 # ADR-0002: Free and Open-Source Tooling Stack
 
 ## Status
-Proposed
+Approved
 
 ## Context
 FoodRush is a learning project with no budget. Every tool we use must be free,
