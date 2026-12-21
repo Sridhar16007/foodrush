@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.0</version> <!-- use the latest 4.1.x patch -->
+        <version>4.1.3</version> <!-- use the latest 4.1.x patch -->
         <relativePath/>
     </parent>
 
@@ -22,11 +22,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- Services get added here as we build them, e.g.
+    <!-- Services get added here as we build them, e.g.-->
     <modules>
       <module>services/identity-service</module>
     </modules>
-    -->
+
 
     <build>
         <plugins>
