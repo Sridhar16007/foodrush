@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: identity-service
+  config:
+    import: optional:file:../../infra/.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5433/identity_db
+    username: identity_svc
+    password: ${IDENTITY_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
