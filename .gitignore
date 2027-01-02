@@ -28,3 +28,7 @@ replay_pid*
 target/
 node_modules/
 .env
+
+# JWT signing keys (never commit)
+infra/keys/
+*.pem

@@ -69,6 +69,10 @@ public class User {
         this.updatedAt = Instant.now();
     }
 
+    public void disable() {
+        this.status = UserStatus.DISABLED;
+    }
+
     public UUID getId() { return id; }
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }

@@ -20,3 +20,11 @@ management:
     web:
       exposure:
         include: health,info
+
+foodrush:
+  jwt:
+    issuer: foodrush-identity
+    key-id: dev-key-1
+    access-token-ttl: 15m
+    private-key: file:../../infra/keys/private.pem
+    public-key: file:../../infra/keys/public.pem

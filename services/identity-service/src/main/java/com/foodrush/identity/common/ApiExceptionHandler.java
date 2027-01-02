@@ -1,5 +1,7 @@
 package com.foodrush.identity.common;
 
+import com.foodrush.identity.auth.AccountDisabledException;
+import com.foodrush.identity.auth.InvalidCredentialsException;
 import com.foodrush.identity.user.EmailAlreadyExistsException;
 import com.foodrush.identity.user.RoleNotAllowedException;
 import org.springframework.http.HttpHeaders;
@@ -30,6 +32,20 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail handleRoleNotAllowed(RoleNotAllowedException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
         problem.setTitle("Role not allowed");
+        return problem;
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problem.setTitle("Authentication failed");
+        return problem;
+    }
+
+    @ExceptionHandler(AccountDisabledException.class)
+    ProblemDetail handleAccountDisabled(AccountDisabledException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+        problem.setTitle("Account disabled");
         return problem;
     }
 
