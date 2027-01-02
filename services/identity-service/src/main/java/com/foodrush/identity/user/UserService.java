@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.EnumSet;
 import java.util.Locale;
 import java.util.Set;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -48,5 +49,12 @@ public class UserService {
             // moment. The unique index in the database caught the loser.
             throw new EmailAlreadyExistsException();
         }
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse getById(UUID id) {
+        return userRepository.findById(id)
+                .map(UserResponse::from)
+                .orElseThrow(UserNotFoundException::new);
     }
 }
